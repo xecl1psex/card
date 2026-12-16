@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игровая библиотека — ecl1pse</title>
+<meta name="description" content="Поиграй в мои браузерные игры: NEON SURVIVORS, NEON TETRIS, CaseBattle.">
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f7cff'/%3E%3Cstop offset='0.5' stop-color='%239b4dff'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0a14'/%3E%3Ccircle cx='44' cy='50' r='34' fill='url(%23g)'/%3E%3Ccircle cx='58' cy='44' r='30' fill='%230a0a14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="0.5" stop-color="#9b4dff"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="48" fill="#0a0a14"/>
+        <circle cx="44" cy="50" r="34" fill="url(#ng)"/>
+        <circle cx="58" cy="44" r="30" fill="#0a0a14"/>
+      </svg>
+      <span class="nav-name">ecl1pse</span>
+    </a>
+    <button class="nav-burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Главная</a></li>
+      <li><a href="index.html#projects" class="nav-link">Проекты</a></li>
+      <li><a href="games.html" class="nav-link active">🎮 Игры</a></li>
+      <li><a href="index.html#contacts" class="nav-link">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ИГРОВАЯ БИБЛИОТЕКА -->
+<section id="games" style="padding-top: 140px;">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-title">GameDev</p>
+      <h2>Игровая библиотека</h2>
+      <p class="games-intro">Поиграй в мои проекты прямо здесь. Игры запускаются в изолированном окне и не требуют установки. Нажми «Запустить» — и вперёд.</p>
+    </div>
+
+    <div class="game-library-grid">
+
+      <!-- NEON SURVIVORS -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="180" fill="#0a0a14"/><polygon points="200,40 230,100 290,100 240,140 260,200 200,160 140,200 160,140 110,100 170,100" fill="none" stroke="#d946ef" stroke-width="3"/><circle cx="200" cy="110" r="15" fill="#d946ef" opacity="0.5"/></svg>
+        </div>
+        <div class="game-card-body">
+          <h3>NEON SURVIVORS</h3>
+          <p>Киберпанк-рогалик в стиле «bullet heaven». 5 видов оружия, импланты, боссы и процедурная музыка. Доберитесь до 30-й волны!</p>
+          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/NEON-SURVIVORS/', 'NEON SURVIVORS')">▶ Запустить игру</button>
+        </div>
+      </div>
+
+      <!-- NEON TETRIS -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="180" fill="#0a0a14"/><rect x="160" y="50" width="25" height="25" fill="#9b4dff"/><rect x="185" y="50" width="25" height="25" fill="#9b4dff"/><rect x="185" y="75" width="25" height="25" fill="#9b4dff"/><rect x="210" y="75" width="25" height="25" fill="#9b4dff"/><rect x="160" y="110" width="80" height="4" fill="#4f7cff" opacity="0.5"/></svg>
+        </div>
+        <div class="game-card-body">
+          <h3>NEON TETRIS</h3>
+          <p>Классическая головоломка в неоновом стиле с ИИ-противником, который оценивает позицию на несколько ходов вперёд.</p>
+          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/neon-tetris/', 'NEON TETRIS')">▶ Запустить игру</button>
+        </div>
+      </div>
+
+      <!-- CASEBATTLE -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="180" fill="#0a0a14"/><rect x="150" y="60" width="100" height="60" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/><line x1="150" y1="80" x2="250" y2="80" stroke="#f59e0b" stroke-width="2"/><rect x="190" y="85" width="20" height="15" rx="2" fill="#f59e0b"/><circle cx="120" cy="90" r="3" fill="#fbbf24" opacity="0.6"/><circle cx="280" cy="70" r="2" fill="#fbbf24" opacity="0.4"/></svg>
+        </div>
+        <div class="game-card-body">
+          <h3>CaseBattle</h3>
+          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд на Flask и 26 уникальных кейсов.</p>
+          <div class="wake-up-hint">⏱ Первый запуск: ~60 сек (сервер просыпается)</div>
+          <button class="btn btn-project btn-play" onclick="openGame('https://case-battle.onrender.com', 'CaseBattle')">▶ Запустить игру</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer><div class="container">© 2026 <span class="gradient-text">ecl1pse</span> · <a href="index.html" style="color:#c4b5fd;text-decoration:none;">← На главную</a></div></footer>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="game-modal" id="gameModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title" id="modalGameTitle">Запуск игры...</span>
+      <button class="btn-close-modal" onclick="closeGame()" title="Закрыть (Esc)">✕</button>
+    </div>
+    <iframe id="gameFrame" class="game-iframe" allow="fullscreen; gamepad" src=""></iframe>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
