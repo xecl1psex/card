@@ -1,8 +1,10 @@
 // ===== NAVBAR: тень при скролле + scroll-spy =====
 const navbar = document.querySelector('.navbar');
 const spyLinks = document.querySelectorAll('.nav-link[data-spy]');
+
 function onScroll() {
   if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+  
   if (spyLinks.length) {
     const y = window.scrollY + 130;
     let current = 'home';
@@ -48,30 +50,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
 }
 
-// ===== ИГРОВОЙ ЛАУНЧЕР (только на games.html) =====
-const gameModal = document.getElementById('gameModal');
-const gameFrame = document.getElementById('gameFrame');
-const modalTitle = document.getElementById('modalGameTitle');
-function openGame(url, title) {
-  if (!gameModal) return;
-  modalTitle.textContent = title;
-  gameFrame.src = url;
-  gameModal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-function closeGame() {
-  if (!gameModal) return;
-  gameModal.classList.remove('active');
-  document.body.style.overflow = '';
-  setTimeout(() => { gameFrame.src = ''; }, 300);
-}
-if (gameModal) {
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && gameModal.classList.contains('active')) closeGame();
-  });
-  gameModal.addEventListener('click', e => { if (e.target === gameModal) closeGame(); });
-}
-
 // ===== ФОРМА Web3Forms (только на index.html) =====
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
@@ -81,11 +59,14 @@ if (contactForm) {
     const btnSpan = btn.querySelector('span');
     const hint = document.getElementById('formHint');
     const originalText = btnSpan.textContent;
+    
     btn.disabled = true; btnSpan.textContent = '⏳ Отправка...';
     hint.textContent = 'Секунду, отправляю...'; hint.style.color = '#8b8fa3';
+    
     try {
       const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(contactForm) });
       const result = await response.json();
+      
       if (result.success) {
         hint.textContent = '✅ Сообщение отправлено! Отвечу в течение дня.'; hint.style.color = '#4ade80';
         contactForm.reset();
@@ -95,6 +76,7 @@ if (contactForm) {
     } catch (err) {
       hint.textContent = '❌ Не удалось отправить. Напишите на ecl1pse.dev@mail.ru'; hint.style.color = '#ff6b6b';
     }
+    
     btn.disabled = false; btnSpan.textContent = originalText;
   });
 }
