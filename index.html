@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ecl1pse — Full-stack · ИИ · GameDev</title>
-<meta name="description" content="Проекты на стыке веб-разработки, нейросетей и геймдева. NEON TETRIS, CaseBattle, Telegram-бот с LLM, ИИ для CS2.">
+<meta name="description" content="Проекты на стыке веб-разработки, нейросетей и геймдева.">
 <meta name="author" content="ecl1pse">
 <meta name="theme-color" content="#0a0a14">
 <!-- Open Graph -->
@@ -105,9 +105,7 @@
     margin-bottom: 40px;
     position: relative;
     border: 1px solid rgba(155,77,255,0.25);
-    box-shadow: 0 20px 60px rgba(120,80,255,0.35),
-                0 0 100px rgba(79,124,255,0.2),
-                inset 0 0 40px rgba(155,77,255,0.1);
+    box-shadow: 0 20px 60px rgba(120,80,255,0.35), 0 0 100px rgba(79,124,255,0.2), inset 0 0 40px rgba(155,77,255,0.1);
     overflow: hidden;
   }
 
@@ -241,12 +239,6 @@
   }
 
   .btn-primary:hover::before { opacity: 1; }
-
-  .btn-primary:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none;
-  }
 
   .btn-ghost {
     background: rgba(255,255,255,0.04);
@@ -430,29 +422,10 @@
     width: fit-content;
   }
 
-  .project-badge.game {
-    background: rgba(0, 242, 255, 0.12);
-    border: 1px solid rgba(0, 242, 255, 0.35);
-    color: #6ff0ff;
-  }
-
-  .project-badge.bot {
-    background: rgba(155, 77, 255, 0.12);
-    border: 1px solid rgba(155, 77, 255, 0.35);
-    color: #c4a1ff;
-  }
-
-  .project-badge.ai {
-    background: rgba(217, 70, 239, 0.12);
-    border: 1px solid rgba(217, 70, 239, 0.35);
-    color: #f0a1ff;
-  }
-
-  .project-badge.fullstack {
-    background: rgba(233, 69, 96, 0.12);
-    border: 1px solid rgba(233, 69, 96, 0.35);
-    color: #ff8fa3;
-  }
+  .project-badge.game { background: rgba(0, 242, 255, 0.12); border: 1px solid rgba(0, 242, 255, 0.35); color: #6ff0ff; }
+  .project-badge.bot { background: rgba(155, 77, 255, 0.12); border: 1px solid rgba(155, 77, 255, 0.35); color: #c4a1ff; }
+  .project-badge.ai { background: rgba(217, 70, 239, 0.12); border: 1px solid rgba(217, 70, 239, 0.35); color: #f0a1ff; }
+  .project-badge.fullstack { background: rgba(233, 69, 96, 0.12); border: 1px solid rgba(233, 69, 96, 0.35); color: #ff8fa3; }
 
   .live-badge {
     display: inline-flex;
@@ -492,13 +465,6 @@
     line-height: 1.6;
     margin-bottom: 20px;
     flex-grow: 1;
-  }
-
-  .project p .warn {
-    color: #c4a1ff;
-    font-size: 0.85rem;
-    display: inline-block;
-    margin-top: 4px;
   }
 
   .project-tags {
@@ -551,24 +517,156 @@
     box-shadow: 0 10px 28px rgba(120,80,255,0.5);
   }
 
-  .btn-project.ghost {
-    background: rgba(255,255,255,0.04);
-    color: var(--text);
-    border: 1px solid rgba(155,77,255,0.25);
+  /* ИГРОВАЯ БИБЛИОТЕКА */
+  .game-library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
   }
 
-  .btn-project.ghost:hover {
-    background: rgba(155,77,255,0.12);
-    border-color: rgba(155,77,255,0.5);
+  .game-card {
+    background: var(--card);
+    border: 1px solid rgba(155,77,255,0.15);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-card:hover {
+    border-color: rgba(217, 70, 239, 0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(217, 70, 239, 0.2);
+  }
+
+  .game-card-preview {
+    height: 180px;
+    background: #0a0a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(155,77,255,0.1);
+  }
+
+  .game-card-body {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .game-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    flex-grow: 1;
+  }
+
+  .wake-up-hint {
+    font-size: 0.8rem;
+    color: #fbbf24;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-play {
+    width: 100%;
+    justify-content: center;
+    background: linear-gradient(135deg, #d946ef, #9b4dff);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(217, 70, 239, 0.3);
+  }
+
+  .btn-play:hover {
+    box-shadow: 0 12px 35px rgba(217, 70, 239, 0.5);
     transform: translateY(-2px);
   }
 
-  .btn-project.disabled {
-    background: rgba(255,255,255,0.03);
-    color: var(--muted);
-    border: 1px solid rgba(255,255,255,0.08);
-    cursor: default;
+  /* Модальное окно (Лаунчер) */
+  .game-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .game-modal.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-content {
+    width: 90vw;
+    height: 85vh;
+    max-width: 1200px;
+    background: #12121f;
+    border-radius: 16px;
+    border: 1px solid rgba(155,77,255,0.3);
+    box-shadow: 0 0 80px rgba(155,77,255,0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(155,77,255,0.15);
+    background: rgba(10, 10, 20, 0.8);
+  }
+
+  .modal-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .btn-close-modal {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .btn-close-modal:hover {
+    background: rgba(255, 50, 50, 0.3);
+    color: #ff6b6b;
+  }
+
+  .game-iframe {
+    flex-grow: 1;
+    width: 100%;
+    border: none;
+    background: #000;
   }
 
   /* ФОРМА */
@@ -586,7 +684,6 @@
     background: linear-gradient(135deg, #fff, #c4b5fd);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 
   .contact-info p {
@@ -666,8 +763,7 @@
     font-weight: 600;
   }
 
-  .field input,
-  .field textarea {
+  .field input, .field textarea {
     width: 100%;
     padding: 14px 16px;
     border-radius: 12px;
@@ -682,18 +778,14 @@
 
   .field textarea { min-height: 120px; }
 
-  .field input:focus,
-  .field textarea:focus {
+  .field input:focus, .field textarea:focus {
     outline: none;
     border-color: rgba(155,77,255,0.6);
     background: rgba(155,77,255,0.05);
     box-shadow: 0 0 0 4px rgba(155,77,255,0.1);
   }
 
-  .field input::placeholder,
-  .field textarea::placeholder {
-    color: #52566b;
-  }
+  .field input::placeholder, .field textarea::placeholder { color: #52566b; }
 
   .form-hint {
     font-size: 12px;
@@ -744,6 +836,7 @@
     .contact-form { padding: 24px; }
     .project-body { padding: 22px 22px 24px; }
     .project-preview { height: 140px; }
+    .modal-content { width: 95vw; height: 70vh; }
   }
 </style>
 </head>
@@ -753,7 +846,6 @@
 <div class="hero">
   <div class="container">
     <div class="hero-content">
-
       <div class="logo">
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -838,6 +930,274 @@
       <h2>Мои проекты</h2>
     </div>
     
+    <div class="projects-grid">
+      <!-- 1. CODEMIND -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <circle cx="200" cy="85" r="40" fill="none" stroke="#4f7cff" stroke-width="3" stroke-dasharray="6 3"/>
+            <text x="200" y="93" font-family="monospace" font-size="22" fill="#9b4dff" text-anchor="middle">&lt;search /&gt;</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge ai">🔍 AI-инструмент</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>CodeMind</h3>
+          <p>Семантический поиск по GitHub-репозиториям прямо в браузере. Нейросеть работает локально через WebAssembly, обеспечивая полную приватность.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Transformers.js</span>
+            <span class="project-tag">WebAssembly</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://xecl1psex.github.io/codemind/" target="_blank" rel="noopener" class="btn-project primary">🚀 Открыть демо →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. FLASHDROP -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <path d="M170 85 L200 55 L230 85 L200 115 Z" fill="none" stroke="#4ade80" stroke-width="3"/>
+            <circle cx="200" cy="85" r="6" fill="#4ade80"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge fullstack">🔒 Мессенджер</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>FlashDrop</h3>
+          <p>Анонимный эфемерный мессенджер со сквозным шифрованием (E2EE). Сервер — «слепой курьер», сообщения шифруются в браузере и не сохраняются в БД.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Tailwind CSS</span>
+            <span class="project-tag">Web Crypto API</span>
+            <span class="project-tag">PWA</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/xecl1psex/flashdrop" target="_blank" rel="noopener" class="btn-project primary">⚡ Репозиторий →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. NEON SURVIVORS -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <polygon points="200,50 220,90 260,90 230,115 245,150 200,125 155,150 170,115 140,90 180,90" fill="none" stroke="#d946ef" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge game">🎮 Рогалик</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>NEON SURVIVORS</h3>
+          <p>Киберпанк-рогалик в стиле «bullet heaven» прямо в браузере. 5 видов оружия с эволюциями, импланты, боссы и процедурная музыка.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Canvas</span>
+            <span class="project-tag">Web Audio API</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://xecl1psex.github.io/NEON-SURVIVORS/" target="_blank" rel="noopener" class="btn-project primary">🎮 Играть →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. NEON TETRIS -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <rect x="170" y="50" width="20" height="20" fill="#9b4dff"/>
+            <rect x="190" y="50" width="20" height="20" fill="#9b4dff"/>
+            <rect x="190" y="70" width="20" height="20" fill="#9b4dff"/>
+            <rect x="210" y="70" width="20" height="20" fill="#9b4dff"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge game">🎮 Игра с ИИ</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>NEON TETRIS</h3>
+          <p>Тетрис с неоновым дизайном и встроенным ИИ, который сам играет. Оценка позиций на несколько шагов вперёд и управление свайпами.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Canvas</span>
+            <span class="project-tag">AI</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://xecl1psex.github.io/neon-tetris/" target="_blank" rel="noopener" class="btn-project primary">🎮 Играть →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. CASEBATTLE -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <rect x="160" y="60" width="80" height="50" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+            <text x="200" y="90" font-family="monospace" font-size="16" fill="#fbbf24" text-anchor="middle">CASE</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge fullstack">🎰 Full-stack</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>CaseBattle</h3>
+          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд, база данных и 26 кейсов.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Flask</span>
+            <span class="project-tag">SQLite</span>
+            <span class="project-tag">Render</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://case-battle.onrender.com" target="_blank" rel="noopener" class="btn-project primary">🎰 Открыть сайт →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. AI COST CALCULATOR -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <polyline points="150,110 180,80 210,90 250,50" fill="none" stroke="#8b5cf6" stroke-width="4"/>
+            <circle cx="250" cy="50" r="5" fill="#a78bfa"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge ai">📊 Утилита</span>
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <h3>AI Cost Calculator</h3>
+          <p>Калькулятор стоимости запросов к нейросетям (GPT-4, Claude, Gemini). Цены обновляются автоматически каждый день через GitHub Actions.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">GitHub Actions</span>
+            <span class="project-tag">API</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/xecl1psex/ai-cost-calculator" target="_blank" rel="noopener" class="btn-project primary">📈 Репозиторий →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. TELEGRAM AI BOT -->
+      <div class="project fade-in">
+        <div class="project-preview">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="170" fill="#0a0a14"/>
+            <path d="M170 95 L200 65 L230 95 L215 95 L215 115 L185 115 L185 95 Z" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <span class="project-badge bot">🤖 Бот</span>
+          </div>
+          <h3>Telegram AI Bot (RPG)</h3>
+          <p>Бот на Gemini с поддержкой текста, изображений и RPG-механик. Работает с собственной базой данных PostgreSQL и системой планировщика.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Gemini API</span>
+            <span class="project-tag">PostgreSQL</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/xecl1psex/telegram-ai-bot" target="_blank" rel="noopener" class="btn-project primary">🔗 Репозиторий →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ИГРОВАЯ БИБЛИОТЕКА -->
+<section id="games">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-title">GameDev</p>
+      <h2>Игровая библиотека</h2>
+      <p style="color: var(--muted); margin-bottom: 32px; max-width: 600px;">
+        Поиграйте в мои проекты прямо здесь. Игры запускаются в изолированном окне, не требуя установки.
+      </p>
+    </div>
+    
+    <div class="game-library-grid">
+      <!-- NEON SURVIVORS -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="180" fill="#0a0a14"/>
+            <polygon points="200,40 230,100 290,100 240,140 260,200 200,160 140,200 160,140 110,100 170,100" fill="none" stroke="#d946ef" stroke-width="3"/>
+            <circle cx="200" cy="110" r="15" fill="#d946ef" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="game-card-body">
+          <h3>NEON SURVIVORS</h3>
+          <p>Киберпанк-рогалик в стиле «bullet heaven». 5 видов оружия, импланты, боссы и процедурная музыка. Доберитесь до 30-й волны!</p>
+          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/NEON-SURVIVORS/', 'NEON SURVIVORS')">
+            ▶ Запустить игру
+          </button>
+        </div>
+      </div>
+
+      <!-- NEON TETRIS -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="180" fill="#0a0a14"/>
+            <rect x="160" y="50" width="25" height="25" fill="#9b4dff"/>
+            <rect x="185" y="50" width="25" height="25" fill="#9b4dff"/>
+            <rect x="185" y="75" width="25" height="25" fill="#9b4dff"/>
+            <rect x="210" y="75" width="25" height="25" fill="#9b4dff"/>
+            <rect x="160" y="110" width="80" height="4" fill="#4f7cff" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="game-card-body">
+          <h3>NEON TETRIS</h3>
+          <p>Классическая головоломка в неоновом стиле с встроенным ИИ-противником, который оценивает позицию на несколько ходов вперёд.</p>
+          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/neon-tetris/', 'NEON TETRIS')">
+            ▶ Запустить игру
+          </button>
+        </div>
+      </div>
+
+      <!-- CASEBATTLE -->
+      <div class="game-card fade-in">
+        <div class="game-card-preview">
+          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="180" fill="#0a0a14"/>
+            <rect x="150" y="60" width="100" height="60" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+            <line x1="150" y1="80" x2="250" y2="80" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="190" y="85" width="20" height="15" rx="2" fill="#f59e0b"/>
+            <circle cx="120" cy="90" r="3" fill="#fbbf24" opacity="0.6"/>
+            <circle cx="280" cy="70" r="2" fill="#fbbf24" opacity="0.4"/>
+            <circle cx="200" cy="140" r="4" fill="#f59e0b" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="game-card-body">
+          <h3>CaseBattle</h3>
+          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд на Flask и 26 уникальных кейсов.</p>
+          <div class="wake-up-hint">⏱ Первый запуск: ~60 сек (сервер просыпается)</div>
+          <button class="btn btn-project btn-play" onclick="openGame('https://case-battle.onrender.com', 'CaseBattle')">
+            ▶ Запустить игру
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -902,6 +1262,17 @@
   </div>
 </footer>
 
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ИГР -->
+<div class="game-modal" id="gameModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title" id="modalGameTitle">Запуск игры...</span>
+      <button class="btn-close-modal" onclick="closeGame()" title="Закрыть (Esc)">✕</button>
+    </div>
+    <iframe id="gameFrame" class="game-iframe" allow="fullscreen; gamepad" src=""></iframe>
+  </div>
+</div>
+
 <script>
   // Плавный скролл к секции
   function scrollToSection(id) {
@@ -933,7 +1304,6 @@
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const btn = contactForm.querySelector('button[type="submit"]');
       const btnSpan = btn.querySelector('span');
       const hint = document.getElementById('formHint');
@@ -969,6 +1339,42 @@
       btnSpan.textContent = originalText;
     });
   }
+
+  // === УПРАВЛЕНИЕ ИГРОВЫМ ЛАУНЧЕРОМ ===
+  const gameModal = document.getElementById('gameModal');
+  const gameFrame = document.getElementById('gameFrame');
+  const modalTitle = document.getElementById('modalGameTitle');
+
+  function openGame(url, title) {
+    modalTitle.textContent = title;
+    gameFrame.src = url; // Загружаем игру только при открытии
+    gameModal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Блокируем прокрутку основной страницы
+  }
+
+  function closeGame() {
+    gameModal.classList.remove('active');
+    document.body.style.overflow = ''; // Возвращаем прокрутку
+    
+    // Очищаем src, чтобы остановить звук и процессы игры в фоне
+    setTimeout(() => {
+      gameFrame.src = '';
+    }, 300); // Небольшая задержка для плавности анимации закрытия
+  }
+
+  // Закрытие по клавише Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && gameModal.classList.contains('active')) {
+      closeGame();
+    }
+  });
+
+  // Закрытие по клику вне области игры (на затемненный фон)
+  gameModal.addEventListener('click', (e) => {
+    if (e.target === gameModal) {
+      closeGame();
+    }
+  });
 </script>
 
 </body>
