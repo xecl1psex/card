@@ -7,1375 +7,154 @@
 <meta name="description" content="Проекты на стыке веб-разработки, нейросетей и геймдева.">
 <meta name="author" content="ecl1pse">
 <meta name="theme-color" content="#0a0a14">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="ecl1pse — Full-stack · ИИ · GameDev">
 <meta property="og:description" content="Проекты на стыке веб-разработки, нейросетей и геймдева.">
 <meta name="twitter:card" content="summary">
-<!-- Favicon: логотип-затмение в SVG (data URI) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f7cff'/%3E%3Cstop offset='0.5' stop-color='%239b4dff'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0a14'/%3E%3Ccircle cx='44' cy='50' r='34' fill='url(%23g)'/%3E%3Ccircle cx='58' cy='44' r='30' fill='%230a0a14'/%3E%3C/svg%3E">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bg: #0a0a14;
-    --card: #12121f;
-    --text: #eef0f7;
-    --muted: #8b8fa3;
-    --blue: #4f7cff;
-    --violet: #9b4dff;
-    --pink: #d946ef;
-    --green: #4ade80;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: -300px;
-    left: -200px;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(79,124,255,0.18), transparent 65%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    animation: float1 18s ease-in-out infinite;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    bottom: -300px;
-    right: -200px;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(155,77,255,0.18), transparent 65%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    animation: float2 22s ease-in-out infinite;
-  }
-
-  @keyframes float1 {
-    0%, 100% { transform: translate(0,0); }
-    50% { transform: translate(80px, 60px); }
-  }
-  @keyframes float2 {
-    0%, 100% { transform: translate(0,0); }
-    50% { transform: translate(-80px, -60px); }
-  }
-
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 80px 0;
-  }
-
-  .hero-content { animation: fadeUp 1s ease; }
-
-  .logo {
-    width: 140px;
-    height: 140px;
-    border-radius: 32px;
-    background: radial-gradient(circle at 30% 30%, #16162a, #0a0a14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 40px;
-    position: relative;
-    border: 1px solid rgba(155,77,255,0.25);
-    box-shadow: 0 20px 60px rgba(120,80,255,0.35), 0 0 100px rgba(79,124,255,0.2), inset 0 0 40px rgba(155,77,255,0.1);
-    overflow: hidden;
-  }
-
-  .logo svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 0 20px rgba(155,77,255,0.6));
-  }
-
-  .logo .spin {
-    transform-origin: 50px 50px;
-    animation: spinSlow 20s linear infinite;
-  }
-
-  @keyframes spinSlow {
-    to { transform: rotate(360deg); }
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 100px;
-    background: rgba(79,124,255,0.1);
-    border: 1px solid rgba(155,77,255,0.3);
-    font-size: 13px;
-    color: #b8c0ff;
-    margin-bottom: 24px;
-    font-weight: 500;
-  }
-
-  .badge .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .nick {
-    font-family: 'SF Mono', 'Consolas', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.15em;
-    margin-bottom: 12px;
-    text-transform: lowercase;
-  }
-
-  .nick span {
-    background: linear-gradient(90deg, #4f7cff, #9b4dff, #d946ef);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 700;
-  }
-
-  h1 {
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #a78bfa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .subtitle {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    color: var(--muted);
-    margin-bottom: 40px;
-    max-width: 620px;
-  }
-
-  .subtitle strong {
-    color: #c4b5fd;
-    font-weight: 600;
-  }
-
-  .btn-group {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    padding: 15px 30px;
-    border-radius: 14px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, #4f7cff, #9b4dff);
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(120,80,255,0.35);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #9b4dff, #d946ef);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .btn-primary span { position: relative; z-index: 1; }
-
-  .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(120,80,255,0.55);
-  }
-
-  .btn-primary:hover::before { opacity: 1; }
-
-  .btn-ghost {
-    background: rgba(255,255,255,0.04);
-    color: var(--text);
-    border: 1px solid rgba(155,77,255,0.25);
-  }
-
-  .btn-ghost:hover {
-    background: rgba(155,77,255,0.1);
-    border-color: rgba(155,77,255,0.5);
-    transform: translateY(-3px);
-  }
-
-  section {
-    padding: 100px 0;
-    position: relative;
-  }
-
-  .section-title {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    background: linear-gradient(90deg, #4f7cff, #9b4dff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 14px;
-    font-weight: 700;
-  }
-
-  h2 {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 700;
-    margin-bottom: 48px;
-    letter-spacing: -0.02em;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid rgba(155,77,255,0.12);
-    border-radius: 20px;
-    padding: 28px;
-    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(155,77,255,0.6), transparent);
-    opacity: 0;
-    transition: opacity 0.35s;
-  }
-
-  .card:hover {
-    border-color: rgba(155,77,255,0.4);
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(79,124,255,0.15);
-    background: #16162a;
-  }
-
-  .card:hover::before { opacity: 1; }
-
-  .card-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(79,124,255,0.2), rgba(155,77,255,0.2));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    margin-bottom: 18px;
-    border: 1px solid rgba(155,77,255,0.2);
-  }
-
-  .card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-
-  .card p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  /* ПРОЕКТЫ */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 22px;
-  }
-
-  .project {
-    background: var(--card);
-    border: 1px solid rgba(155,77,255,0.15);
-    border-radius: 22px;
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #4f7cff, #9b4dff, #d946ef);
-    opacity: 0.6;
-    transition: opacity 0.4s;
-    z-index: 3;
-  }
-
-  .project:hover {
-    border-color: rgba(155,77,255,0.45);
-    transform: translateY(-8px);
-    box-shadow: 0 25px 60px rgba(120,80,255,0.25);
-    background: #16162a;
-  }
-
-  .project:hover::before { opacity: 1; }
-
-  .project-preview {
-    width: 100%;
-    height: 170px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 22px 22px 0 0;
-    background: #0a0a14;
-    border-bottom: 1px solid rgba(155,77,255,0.1);
-  }
-
-  .project-preview svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .project-body {
-    padding: 26px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    gap: 12px;
-  }
-
-  .project-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    width: fit-content;
-  }
-
-  .project-badge.game { background: rgba(0, 242, 255, 0.12); border: 1px solid rgba(0, 242, 255, 0.35); color: #6ff0ff; }
-  .project-badge.bot { background: rgba(155, 77, 255, 0.12); border: 1px solid rgba(155, 77, 255, 0.35); color: #c4a1ff; }
-  .project-badge.ai { background: rgba(217, 70, 239, 0.12); border: 1px solid rgba(217, 70, 239, 0.35); color: #f0a1ff; }
-  .project-badge.fullstack { background: rgba(233, 69, 96, 0.12); border: 1px solid rgba(233, 69, 96, 0.35); color: #ff8fa3; }
-
-  .live-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: rgba(74, 222, 128, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.35);
-    color: #6ee7a0;
-    flex-shrink: 0;
-  }
-
-  .live-badge .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-    animation: pulse 1.8s infinite;
-  }
-
-  .project h3 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-  }
-
-  .project p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 20px;
-    flex-grow: 1;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 18px;
-  }
-
-  .project-tag {
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    background: rgba(79, 124, 255, 0.1);
-    border: 1px solid rgba(79, 124, 255, 0.2);
-    color: #a8b8ff;
-  }
-
-  .project-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: auto;
-  }
-
-  .btn-project {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .btn-project.primary {
-    background: linear-gradient(135deg, #4f7cff, #9b4dff);
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(120,80,255,0.3);
-  }
-
-  .btn-project.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(120,80,255,0.5);
-  }
-
-  /* ИГРОВАЯ БИБЛИОТЕКА */
-  .game-library-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-
-  .game-card {
-    background: var(--card);
-    border: 1px solid rgba(155,77,255,0.15);
-    border-radius: 22px;
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .game-card:hover {
-    border-color: rgba(217, 70, 239, 0.5);
-    transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(217, 70, 239, 0.2);
-  }
-
-  .game-card-preview {
-    height: 180px;
-    background: #0a0a14;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid rgba(155,77,255,0.1);
-  }
-
-  .game-card-body {
-    padding: 24px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .game-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 8px;
-    background: linear-gradient(90deg, #fff, #c4b5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .game-card p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-bottom: 12px;
-    flex-grow: 1;
-  }
-
-  .wake-up-hint {
-    font-size: 0.8rem;
-    color: #fbbf24;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .btn-play {
-    width: 100%;
-    justify-content: center;
-    background: linear-gradient(135deg, #d946ef, #9b4dff);
-    color: #fff;
-    box-shadow: 0 8px 25px rgba(217, 70, 239, 0.3);
-  }
-
-  .btn-play:hover {
-    box-shadow: 0 12px 35px rgba(217, 70, 239, 0.5);
-    transform: translateY(-2px);
-  }
-
-  /* Модальное окно (Лаунчер) */
-  .game-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 10, 20, 0.95);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .game-modal.active {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .modal-content {
-    width: 90vw;
-    height: 85vh;
-    max-width: 1200px;
-    background: #12121f;
-    border-radius: 16px;
-    border: 1px solid rgba(155,77,255,0.3);
-    box-shadow: 0 0 80px rgba(155,77,255,0.2);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    border-bottom: 1px solid rgba(155,77,255,0.15);
-    background: rgba(10, 10, 20, 0.8);
-  }
-
-  .modal-title {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #fff;
-  }
-
-  .btn-close-modal {
-    background: rgba(255,255,255,0.1);
-    border: none;
-    color: #fff;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-
-  .btn-close-modal:hover {
-    background: rgba(255, 50, 50, 0.3);
-    color: #ff6b6b;
-  }
-
-  .game-iframe {
-    flex-grow: 1;
-    width: 100%;
-    border: none;
-    background: #000;
-  }
-
-  /* ФОРМА */
-  .contact-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .contact-info h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    background: linear-gradient(135deg, #fff, #c4b5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .contact-info p {
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-
-  .contact-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .contact-list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .contact-list .ci {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(79,124,255,0.15), rgba(155,77,255,0.15));
-    border: 1px solid rgba(155,77,255,0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-
-  .contact-list a {
-    color: #c4b5fd;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .contact-list a:hover { color: #fff; }
-
-  .contact-form {
-    background: var(--card);
-    border: 1px solid rgba(155,77,255,0.15);
-    border-radius: 22px;
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .contact-form::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #4f7cff, #9b4dff, #d946ef);
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .field label {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .field input, .field textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(155,77,255,0.15);
-    color: var(--text);
-    font-size: 15px;
-    font-family: inherit;
-    transition: all 0.25s;
-    resize: vertical;
-  }
-
-  .field textarea { min-height: 120px; }
-
-  .field input:focus, .field textarea:focus {
-    outline: none;
-    border-color: rgba(155,77,255,0.6);
-    background: rgba(155,77,255,0.05);
-    box-shadow: 0 0 0 4px rgba(155,77,255,0.1);
-  }
-
-  .field input::placeholder, .field textarea::placeholder { color: #52566b; }
-
-  .form-hint {
-    font-size: 12px;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 4px;
-    transition: color 0.3s;
-  }
-
-  footer {
-    padding: 48px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.875rem;
-    border-top: 1px solid rgba(155,77,255,0.1);
-    position: relative;
-    z-index: 1;
-  }
-
-  footer .gradient-text {
-    background: linear-gradient(90deg, #4f7cff, #9b4dff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 600;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-in {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 700px) {
-    .logo { width: 110px; height: 110px; border-radius: 26px; }
-    section { padding: 70px 0; }
-    .contact-wrapper { grid-template-columns: 1fr; gap: 32px; }
-    .contact-form { padding: 24px; }
-    .project-body { padding: 22px 22px 24px; }
-    .project-preview { height: 140px; }
-    .modal-content { width: 95vw; height: 70vh; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="0.5" stop-color="#9b4dff"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="48" fill="#0a0a14"/>
+        <circle cx="44" cy="50" r="34" fill="url(#ng)"/>
+        <circle cx="58" cy="44" r="30" fill="#0a0a14"/>
+      </svg>
+      <span class="nav-name">ecl1pse</span>
+    </a>
+    <button class="nav-burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html#home" class="nav-link active" data-spy="home">Главная</a></li>
+      <li><a href="index.html#projects" class="nav-link" data-spy="projects">Проекты</a></li>
+      <li><a href="games.html" class="nav-link">🎮 Игры</a></li>
+      <li><a href="index.html#contacts" class="nav-link" data-spy="contacts">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
 <!-- HERO -->
-<div class="hero">
+<div class="hero" id="home" data-spy-target="home">
   <div class="container">
     <div class="hero-content">
       <div class="logo">
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="eclGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4f7cff"/>
-              <stop offset="50%" stop-color="#9b4dff"/>
-              <stop offset="100%" stop-color="#d946ef"/>
-            </linearGradient>
-            <radialGradient id="eclGlow">
-              <stop offset="0%" stop-color="#9b4dff" stop-opacity="0.7"/>
-              <stop offset="60%" stop-color="#4f7cff" stop-opacity="0.25"/>
-              <stop offset="100%" stop-color="#4f7cff" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="eclGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4f7cff"/><stop offset="50%" stop-color="#9b4dff"/><stop offset="100%" stop-color="#d946ef"/></linearGradient>
+            <radialGradient id="eclGlow"><stop offset="0%" stop-color="#9b4dff" stop-opacity="0.7"/><stop offset="60%" stop-color="#4f7cff" stop-opacity="0.25"/><stop offset="100%" stop-color="#4f7cff" stop-opacity="0"/></radialGradient>
           </defs>
           <circle cx="50" cy="50" r="48" fill="url(#eclGlow)"/>
-          <g class="spin">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="url(#eclGrad)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.7"/>
-          </g>
+          <g class="spin"><circle cx="50" cy="50" r="40" fill="none" stroke="url(#eclGrad)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.7"/></g>
           <circle cx="44" cy="50" r="30" fill="url(#eclGrad)"/>
           <circle cx="60" cy="44" r="28" fill="#0a0a14"/>
           <circle cx="60" cy="44" r="28" fill="none" stroke="url(#eclGrad)" stroke-width="0.8" opacity="0.5"/>
         </svg>
       </div>
-
-      <div class="badge">
-        <span class="dot"></span>
-        Full-stack · ИИ-проекты · GameDev
-      </div>
-
+      <div class="badge"><span class="dot"></span>Full-stack · ИИ-проекты · GameDev</div>
       <p class="nick">@<span>ecl1pse</span></p>
       <h1>Привет, я Виктор</h1>
-
-      <p class="subtitle">
-        Делаю проекты на стыке <strong>веб-разработки</strong>, <strong>нейросетей</strong> и <strong>геймдева</strong>. Работаю с DeepSeek, осваиваю Qwen — и это только начало.
-      </p>
-
+      <p class="subtitle">Делаю проекты на стыке <strong>веб-разработки</strong>, <strong>нейросетей</strong> и <strong>геймдева</strong>. Работаю с DeepSeek, осваиваю Qwen — и это только начало.</p>
       <div class="btn-group">
         <a href="#projects" onclick="scrollToSection('projects'); return false;" class="btn btn-primary"><span>Мои проекты →</span></a>
-        <a href="#contacts" onclick="scrollToSection('contacts'); return false;" class="btn btn-ghost">Написать мне</a>
+        <a href="games.html" class="btn btn-ghost">🎮 Игровая библиотека</a>
       </div>
     </div>
   </div>
 </div>
 
 <!-- НАПРАВЛЕНИЯ -->
-<section id="directions">
+<section id="directions" data-spy-target="directions">
   <div class="container">
-    <div class="fade-in">
-      <p class="section-title">Направления</p>
-      <h2>Что я делаю</h2>
-    </div>
+    <div class="fade-in"><p class="section-title">Направления</p><h2>Что я делаю</h2></div>
     <div class="grid">
-      <div class="card fade-in">
-        <div class="card-icon">🤖</div>
-        <h3>ИИ-проекты</h3>
-        <p>Создаю сайты, тексты, ботов и утилиты с помощью нейросетей — быстро и качественно.</p>
-      </div>
-      <div class="card fade-in">
-        <div class="card-icon">💻</div>
-        <h3>Веб-разработка</h3>
-        <p>Лендинги, визитки и полноценные веб-приложения с бэкендом на Flask и базами данных.</p>
-      </div>
-      <div class="card fade-in">
-        <div class="card-icon">🎮</div>
-        <h3>Игровые эксперименты</h3>
-        <p>Разрабатываю игры и учу нейросети играть в них — от классики до сложных сценариев.</p>
-      </div>
-      <div class="card fade-in">
-        <div class="card-icon">🧪</div>
-        <h3>ML и Computer Vision</h3>
-        <p>Экспериментирую с YOLO, OpenCV и обучением моделей для реальных задач.</p>
-      </div>
+      <div class="card fade-in"><div class="card-icon">🤖</div><h3>ИИ-проекты</h3><p>Создаю сайты, тексты, ботов и утилиты с помощью нейросетей — быстро и качественно.</p></div>
+      <div class="card fade-in"><div class="card-icon">💻</div><h3>Веб-разработка</h3><p>Лендинги, визитки и полноценные веб-приложения с бэкендом на Flask и базами данных.</p></div>
+      <div class="card fade-in"><div class="card-icon">🎮</div><h3>Игровые эксперименты</h3><p>Разрабатываю игры и учу нейросети играть в них — от классики до сложных сценариев.</p></div>
+      <div class="card fade-in"><div class="card-icon">🧪</div><h3>ML и Computer Vision</h3><p>Экспериментирую с YOLO, OpenCV и обучением моделей для реальных задач.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ПРОЕКТЫ -->
-<section id="projects">
+<section id="projects" data-spy-target="projects">
   <div class="container">
-    <div class="fade-in">
-      <p class="section-title">Портфолио</p>
-      <h2>Мои проекты</h2>
-    </div>
-    
+    <div class="fade-in"><p class="section-title">Портфолио</p><h2>Мои проекты</h2></div>
     <div class="projects-grid">
-      <!-- 1. CODEMIND -->
+
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <circle cx="200" cy="85" r="40" fill="none" stroke="#4f7cff" stroke-width="3" stroke-dasharray="6 3"/>
-            <text x="200" y="93" font-family="monospace" font-size="22" fill="#9b4dff" text-anchor="middle">&lt;search /&gt;</text>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge ai">🔍 AI-инструмент</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>CodeMind</h3>
-          <p>Семантический поиск по GitHub-репозиториям прямо в браузере. Нейросеть работает локально через WebAssembly, обеспечивая полную приватность.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Transformers.js</span>
-            <span class="project-tag">WebAssembly</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://xecl1psex.github.io/codemind/" target="_blank" rel="noopener" class="btn-project primary">🚀 Открыть демо →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><circle cx="200" cy="85" r="40" fill="none" stroke="#4f7cff" stroke-width="3" stroke-dasharray="6 3"/><text x="200" y="93" font-family="monospace" font-size="22" fill="#9b4dff" text-anchor="middle">&lt;search /&gt;</text></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge ai">🔍 AI-инструмент</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>CodeMind</h3><p>Семантический поиск по GitHub-репозиториям прямо в браузере. Нейросеть работает локально через WebAssembly, обеспечивая полную приватность.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">Transformers.js</span><span class="project-tag">WebAssembly</span></div><div class="project-actions"><a href="https://xecl1psex.github.io/codemind/" target="_blank" rel="noopener" class="btn-project primary">🚀 Открыть демо →</a></div></div>
       </div>
 
-      <!-- 2. FLASHDROP -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <path d="M170 85 L200 55 L230 85 L200 115 Z" fill="none" stroke="#4ade80" stroke-width="3"/>
-            <circle cx="200" cy="85" r="6" fill="#4ade80"/>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge fullstack">🔒 Мессенджер</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>FlashDrop</h3>
-          <p>Анонимный эфемерный мессенджер со сквозным шифрованием (E2EE). Сервер — «слепой курьер», сообщения шифруются в браузере и не сохраняются в БД.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Tailwind CSS</span>
-            <span class="project-tag">Web Crypto API</span>
-            <span class="project-tag">PWA</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/xecl1psex/flashdrop" target="_blank" rel="noopener" class="btn-project primary">⚡ Репозиторий →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><path d="M170 85 L200 55 L230 85 L200 115 Z" fill="none" stroke="#4ade80" stroke-width="3"/><circle cx="200" cy="85" r="6" fill="#4ade80"/></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge fullstack">🔒 Мессенджер</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>FlashDrop</h3><p>Анонимный эфемерный мессенджер со сквозным шифрованием (E2EE). Сервер — «слепой курьер», сообщения шифруются в браузере и не сохраняются в БД.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Web Crypto API</span><span class="project-tag">PWA</span></div><div class="project-actions"><a href="https://github.com/xecl1psex/flashdrop" target="_blank" rel="noopener" class="btn-project primary">⚡ Репозиторий →</a></div></div>
       </div>
 
-      <!-- 3. NEON SURVIVORS -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <polygon points="200,50 220,90 260,90 230,115 245,150 200,125 155,150 170,115 140,90 180,90" fill="none" stroke="#d946ef" stroke-width="3"/>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge game">🎮 Рогалик</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>NEON SURVIVORS</h3>
-          <p>Киберпанк-рогалик в стиле «bullet heaven» прямо в браузере. 5 видов оружия с эволюциями, импланты, боссы и процедурная музыка.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Canvas</span>
-            <span class="project-tag">Web Audio API</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://xecl1psex.github.io/NEON-SURVIVORS/" target="_blank" rel="noopener" class="btn-project primary">🎮 Играть →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><polygon points="200,50 220,90 260,90 230,115 245,150 200,125 155,150 170,115 140,90 180,90" fill="none" stroke="#d946ef" stroke-width="3"/></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge game">🎮 Рогалик</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>NEON SURVIVORS</h3><p>Киберпанк-рогалик в стиле «bullet heaven» прямо в браузере. 5 видов оружия с эволюциями, импланты, боссы и процедурная музыка.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">Canvas</span><span class="project-tag">Web Audio API</span></div><div class="project-actions"><a href="games.html" class="btn-project primary">🎮 В библиотеку →</a></div></div>
       </div>
 
-      <!-- 4. NEON TETRIS -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <rect x="170" y="50" width="20" height="20" fill="#9b4dff"/>
-            <rect x="190" y="50" width="20" height="20" fill="#9b4dff"/>
-            <rect x="190" y="70" width="20" height="20" fill="#9b4dff"/>
-            <rect x="210" y="70" width="20" height="20" fill="#9b4dff"/>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge game">🎮 Игра с ИИ</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>NEON TETRIS</h3>
-          <p>Тетрис с неоновым дизайном и встроенным ИИ, который сам играет. Оценка позиций на несколько шагов вперёд и управление свайпами.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Canvas</span>
-            <span class="project-tag">AI</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://xecl1psex.github.io/neon-tetris/" target="_blank" rel="noopener" class="btn-project primary">🎮 Играть →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><rect x="170" y="50" width="20" height="20" fill="#9b4dff"/><rect x="190" y="50" width="20" height="20" fill="#9b4dff"/><rect x="190" y="70" width="20" height="20" fill="#9b4dff"/><rect x="210" y="70" width="20" height="20" fill="#9b4dff"/></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge game">🎮 Игра с ИИ</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>NEON TETRIS</h3><p>Тетрис с неоновым дизайном и встроенным ИИ, который сам играет. Оценка позиций на несколько шагов вперёд и управление свайпами.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">Canvas</span><span class="project-tag">AI</span></div><div class="project-actions"><a href="games.html" class="btn-project primary">🎮 В библиотеку →</a></div></div>
       </div>
 
-      <!-- 5. CASEBATTLE -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <rect x="160" y="60" width="80" height="50" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
-            <text x="200" y="90" font-family="monospace" font-size="16" fill="#fbbf24" text-anchor="middle">CASE</text>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge fullstack">🎰 Full-stack</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>CaseBattle</h3>
-          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд, база данных и 26 кейсов.</p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Flask</span>
-            <span class="project-tag">SQLite</span>
-            <span class="project-tag">Render</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://case-battle.onrender.com" target="_blank" rel="noopener" class="btn-project primary">🎰 Открыть сайт →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><rect x="160" y="60" width="80" height="50" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/><text x="200" y="90" font-family="monospace" font-size="16" fill="#fbbf24" text-anchor="middle">CASE</text></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge fullstack">🎰 Full-stack</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>CaseBattle</h3><p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд, база данных и 26 кейсов.</p><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Flask</span><span class="project-tag">SQLite</span><span class="project-tag">Render</span></div><div class="project-actions"><a href="games.html" class="btn-project primary">🎮 В библиотеку →</a></div></div>
       </div>
 
-      <!-- 6. AI COST CALCULATOR -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <polyline points="150,110 180,80 210,90 250,50" fill="none" stroke="#8b5cf6" stroke-width="4"/>
-            <circle cx="250" cy="50" r="5" fill="#a78bfa"/>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge ai">📊 Утилита</span>
-            <span class="live-badge"><span class="live-dot"></span>Live</span>
-          </div>
-          <h3>AI Cost Calculator</h3>
-          <p>Калькулятор стоимости запросов к нейросетям (GPT-4, Claude, Gemini). Цены обновляются автоматически каждый день через GitHub Actions.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">GitHub Actions</span>
-            <span class="project-tag">API</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/xecl1psex/ai-cost-calculator" target="_blank" rel="noopener" class="btn-project primary">📈 Репозиторий →</a>
-          </div>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><polyline points="150,110 180,80 210,90 250,50" fill="none" stroke="#8b5cf6" stroke-width="4"/><circle cx="250" cy="50" r="5" fill="#a78bfa"/></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge ai">📊 Утилита</span><span class="live-badge"><span class="live-dot"></span>Live</span></div><h3>AI Cost Calculator</h3><p>Калькулятор стоимости запросов к нейросетям (GPT-4, Claude, Gemini). Цены обновляются автоматически каждый день через GitHub Actions.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">GitHub Actions</span><span class="project-tag">API</span></div><div class="project-actions"><a href="https://github.com/xecl1psex/ai-cost-calculator" target="_blank" rel="noopener" class="btn-project primary">📈 Репозиторий →</a></div></div>
       </div>
 
-      <!-- 7. TELEGRAM AI BOT -->
       <div class="project fade-in">
-        <div class="project-preview">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="170" fill="#0a0a14"/>
-            <path d="M170 95 L200 65 L230 95 L215 95 L215 115 L185 115 L185 95 Z" fill="none" stroke="#0ea5e9" stroke-width="3"/>
-          </svg>
-        </div>
-        <div class="project-body">
-          <div class="project-header">
-            <span class="project-badge bot">🤖 Бот</span>
-          </div>
-          <h3>Telegram AI Bot (RPG)</h3>
-          <p>Бот на Gemini с поддержкой текста, изображений и RPG-механик. Работает с собственной базой данных PostgreSQL и системой планировщика.</p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Gemini API</span>
-            <span class="project-tag">PostgreSQL</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/xecl1psex/telegram-ai-bot" target="_blank" rel="noopener" class="btn-project primary">🔗 Репозиторий →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ИГРОВАЯ БИБЛИОТЕКА -->
-<section id="games">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-title">GameDev</p>
-      <h2>Игровая библиотека</h2>
-      <p style="color: var(--muted); margin-bottom: 32px; max-width: 600px;">
-        Поиграйте в мои проекты прямо здесь. Игры запускаются в изолированном окне, не требуя установки.
-      </p>
-    </div>
-    
-    <div class="game-library-grid">
-      <!-- NEON SURVIVORS -->
-      <div class="game-card fade-in">
-        <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="180" fill="#0a0a14"/>
-            <polygon points="200,40 230,100 290,100 240,140 260,200 200,160 140,200 160,140 110,100 170,100" fill="none" stroke="#d946ef" stroke-width="3"/>
-            <circle cx="200" cy="110" r="15" fill="#d946ef" opacity="0.5"/>
-          </svg>
-        </div>
-        <div class="game-card-body">
-          <h3>NEON SURVIVORS</h3>
-          <p>Киберпанк-рогалик в стиле «bullet heaven». 5 видов оружия, импланты, боссы и процедурная музыка. Доберитесь до 30-й волны!</p>
-          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/NEON-SURVIVORS/', 'NEON SURVIVORS')">
-            ▶ Запустить игру
-          </button>
-        </div>
+        <div class="project-preview"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" fill="#0a0a14"/><path d="M170 95 L200 65 L230 95 L215 95 L215 115 L185 115 L185 95 Z" fill="none" stroke="#0ea5e9" stroke-width="3"/></svg></div>
+        <div class="project-body"><div class="project-header"><span class="project-badge bot">🤖 Бот</span></div><h3>Telegram AI Bot (RPG)</h3><p>Бот на Gemini с поддержкой текста, изображений и RPG-механик. Работает с собственной базой данных PostgreSQL и системой планировщика.</p><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Gemini API</span><span class="project-tag">PostgreSQL</span></div><div class="project-actions"><a href="https://github.com/xecl1psex/telegram-ai-bot" target="_blank" rel="noopener" class="btn-project primary">🔗 Репозиторий →</a></div></div>
       </div>
 
-      <!-- NEON TETRIS -->
-      <div class="game-card fade-in">
-        <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="180" fill="#0a0a14"/>
-            <rect x="160" y="50" width="25" height="25" fill="#9b4dff"/>
-            <rect x="185" y="50" width="25" height="25" fill="#9b4dff"/>
-            <rect x="185" y="75" width="25" height="25" fill="#9b4dff"/>
-            <rect x="210" y="75" width="25" height="25" fill="#9b4dff"/>
-            <rect x="160" y="110" width="80" height="4" fill="#4f7cff" opacity="0.5"/>
-          </svg>
-        </div>
-        <div class="game-card-body">
-          <h3>NEON TETRIS</h3>
-          <p>Классическая головоломка в неоновом стиле с встроенным ИИ-противником, который оценивает позицию на несколько ходов вперёд.</p>
-          <button class="btn btn-project btn-play" onclick="openGame('https://xecl1psex.github.io/neon-tetris/', 'NEON TETRIS')">
-            ▶ Запустить игру
-          </button>
-        </div>
-      </div>
-
-      <!-- CASEBATTLE -->
-      <div class="game-card fade-in">
-        <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="180" fill="#0a0a14"/>
-            <rect x="150" y="60" width="100" height="60" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
-            <line x1="150" y1="80" x2="250" y2="80" stroke="#f59e0b" stroke-width="2"/>
-            <rect x="190" y="85" width="20" height="15" rx="2" fill="#f59e0b"/>
-            <circle cx="120" cy="90" r="3" fill="#fbbf24" opacity="0.6"/>
-            <circle cx="280" cy="70" r="2" fill="#fbbf24" opacity="0.4"/>
-            <circle cx="200" cy="140" r="4" fill="#f59e0b" opacity="0.3"/>
-          </svg>
-        </div>
-        <div class="game-card-body">
-          <h3>CaseBattle</h3>
-          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд на Flask и 26 уникальных кейсов.</p>
-          <div class="wake-up-hint">⏱ Первый запуск: ~60 сек (сервер просыпается)</div>
-          <button class="btn btn-project btn-play" onclick="openGame('https://case-battle.onrender.com', 'CaseBattle')">
-            ▶ Запустить игру
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- КОНТАКТЫ -->
-<section id="contacts">
+<section id="contacts" data-spy-target="contacts">
   <div class="container">
-    <div class="fade-in">
-      <p class="section-title">Контакты</p>
-      <h2>Давайте свяжемся</h2>
-    </div>
-
+    <div class="fade-in"><p class="section-title">Контакты</p><h2>Давайте свяжемся</h2></div>
     <div class="contact-wrapper">
       <div class="contact-info fade-in">
         <h3>Есть идея или задача?</h3>
         <p>Напишите пару слов — отвечу в течение дня. Опишите, что нужно сделать, и я предложу решение.</p>
         <ul class="contact-list">
-          <li>
-            <div class="ci">📩</div>
-            <span><a href="mailto:ecl1pse.dev@mail.ru">ecl1pse.dev@mail.ru</a></span>
-          </li>
-          <li>
-            <div class="ci">⚡</div>
-            <span>Быстрый ответ в течение 24 часов</span>
-          </li>
-          <li>
-            <div class="ci">🤝</div>
-            <span>Работаю с проектами любого масштаба</span>
-          </li>
+          <li><div class="ci">📩</div><span><a href="mailto:ecl1pse.dev@mail.ru">ecl1pse.dev@mail.ru</a></span></li>
+          <li><div class="ci">⚡</div><span>Быстрый ответ в течение 24 часов</span></li>
+          <li><div class="ci">🤝</div><span>Работаю с проектами любого масштаба</span></li>
         </ul>
       </div>
-
       <form class="contact-form fade-in" id="contactForm">
         <input type="hidden" name="access_key" value="35562e1a-5c0d-4aa5-8856-8e17b98e2739">
         <input type="hidden" name="subject" value="Сообщение с сайта ecl1pse">
         <input type="hidden" name="from_name" value="Визитка ecl1pse">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-        <div class="field">
-          <label for="name">Ваше имя</label>
-          <input type="text" name="name" id="name" placeholder="Как к вам обращаться" required>
-        </div>
-        <div class="field">
-          <label for="email">Email для ответа</label>
-          <input type="email" name="email" id="email" placeholder="your@email.com" required>
-        </div>
-        <div class="field">
-          <label for="message">Сообщение</label>
-          <textarea name="message" id="message" placeholder="Расскажите о вашей задаче..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">
-          <span>Отправить сообщение →</span>
-        </button>
+        <div class="field"><label for="name">Ваше имя</label><input type="text" name="name" id="name" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label for="email">Email для ответа</label><input type="email" name="email" id="email" placeholder="your@email.com" required></div>
+        <div class="field"><label for="message">Сообщение</label><textarea name="message" id="message" placeholder="Расскажите о вашей задаче..." required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;"><span>Отправить сообщение →</span></button>
         <p class="form-hint" id="formHint">Письмо придёт мне на почту — отвечу в течение дня</p>
       </form>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    © 2026 <span class="gradient-text">ecl1pse</span>
-  </div>
-</footer>
-
-<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ИГР -->
-<div class="game-modal" id="gameModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <span class="modal-title" id="modalGameTitle">Запуск игры...</span>
-      <button class="btn-close-modal" onclick="closeGame()" title="Закрыть (Esc)">✕</button>
-    </div>
-    <iframe id="gameFrame" class="game-iframe" allow="fullscreen; gamepad" src=""></iframe>
-  </div>
-</div>
-
-<script>
-  // Плавный скролл к секции
-  function scrollToSection(id) {
-    var el = document.getElementById(id);
-    if (el) {
-      var top = el.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({ top: top, behavior: 'smooth' });
-    }
-  }
-
-  // Анимация появления при скролле
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  } else {
-    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-  }
-
-  // === Web3Forms: рабочая отправка формы на почту ===
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const btnSpan = btn.querySelector('span');
-      const hint = document.getElementById('formHint');
-      const originalText = btnSpan.textContent;
-
-      btn.disabled = true;
-      btnSpan.textContent = '⏳ Отправка...';
-      hint.textContent = 'Секунду, отправляю...';
-      hint.style.color = '#8b8fa3';
-
-      try {
-        const formData = new FormData(contactForm);
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData
-        });
-        const result = await response.json();
-
-        if (result.success) {
-          hint.textContent = '✅ Сообщение отправлено! Отвечу в течение дня.';
-          hint.style.color = '#4ade80';
-          contactForm.reset();
-        } else {
-          hint.textContent = '❌ Ошибка: ' + (result.message || 'попробуйте позже');
-          hint.style.color = '#ff6b6b';
-        }
-      } catch (err) {
-        hint.textContent = '❌ Не удалось отправить. Проверьте интернет или напишите на ecl1pse.dev@mail.ru';
-        hint.style.color = '#ff6b6b';
-      }
-
-      btn.disabled = false;
-      btnSpan.textContent = originalText;
-    });
-  }
-
-  // === УПРАВЛЕНИЕ ИГРОВЫМ ЛАУНЧЕРОМ ===
-  const gameModal = document.getElementById('gameModal');
-  const gameFrame = document.getElementById('gameFrame');
-  const modalTitle = document.getElementById('modalGameTitle');
-
-  function openGame(url, title) {
-    modalTitle.textContent = title;
-    gameFrame.src = url; // Загружаем игру только при открытии
-    gameModal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Блокируем прокрутку основной страницы
-  }
-
-  function closeGame() {
-    gameModal.classList.remove('active');
-    document.body.style.overflow = ''; // Возвращаем прокрутку
-    
-    // Очищаем src, чтобы остановить звук и процессы игры в фоне
-    setTimeout(() => {
-      gameFrame.src = '';
-    }, 300); // Небольшая задержка для плавности анимации закрытия
-  }
-
-  // Закрытие по клавише Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && gameModal.classList.contains('active')) {
-      closeGame();
-    }
-  });
-
-  // Закрытие по клику вне области игры (на затемненный фон)
-  gameModal.addEventListener('click', (e) => {
-    if (e.target === gameModal) {
-      closeGame();
-    }
-  });
-</script>
-
+<footer><div class="container">© 2026 <span class="gradient-text">ecl1pse</span></div></footer>
+<script src="script.js"></script>
 </body>
 </html>
