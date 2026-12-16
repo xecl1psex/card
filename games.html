@@ -8,6 +8,147 @@
 <meta name="theme-color" content="#0a0a14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f7cff'/%3E%3Cstop offset='0.5' stop-color='%239b4dff'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0a14'/%3E%3Ccircle cx='44' cy='50' r='34' fill='url(%23g)'/%3E%3Ccircle cx='58' cy='44' r='30' fill='%230a0a14'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Улучшенные стили для игровой библиотеки */
+  .game-card {
+    background: linear-gradient(135deg, rgba(18,18,31,0.9), rgba(22,22,42,0.9));
+    border: 1px solid rgba(155,77,255,0.2);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+  
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d946ef, #9b4dff, #4f7cff);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  
+  .game-card:hover {
+    border-color: rgba(217,70,239,0.6);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(217,70,239,0.3), 0 0 40px rgba(155,77,255,0.2);
+  }
+  
+  .game-card:hover::before {
+    opacity: 1;
+  }
+  
+  .game-card-preview {
+    height: 220px;
+    background: #0a0a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(155,77,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .game-card-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10,10,20,0.8));
+    pointer-events: none;
+  }
+  
+  .game-card-preview svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+  }
+  
+  .game-card:hover .game-card-preview svg {
+    transform: scale(1.05);
+  }
+  
+  .game-card-body {
+    padding: 28px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .game-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  
+  .game-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    line-height: 1.6;
+  }
+  
+  .game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .game-tag {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(155,77,255,0.1);
+    border: 1px solid rgba(155,77,255,0.25);
+    color: #c4b5fd;
+  }
+  
+  .btn-play {
+    width: 100%;
+    justify-content: center;
+    background: linear-gradient(135deg, #d946ef, #9b4dff);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(217,70,239,0.3);
+    text-decoration: none;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+  
+  .btn-play:hover {
+    box-shadow: 0 12px 35px rgba(217,70,239,0.5);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #e055f5, #a85dff);
+  }
+  
+  .wake-up-hint {
+    font-size: 0.8rem;
+    color: #fbbf24;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(251,191,36,0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(251,191,36,0.2);
+  }
+</style>
 </head>
 <body>
 
@@ -47,41 +188,89 @@
       <!-- NEON SURVIVORS -->
       <div class="game-card fade-in">
         <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="nsBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0a2e"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
-              <filter id="nsGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="nsBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1a0a2e"/>
+                <stop offset="1" stop-color="#0a0a14"/>
+              </linearGradient>
+              <filter id="nsGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
             </defs>
-            <rect width="400" height="180" fill="url(#nsBg)"/>
-            <g opacity="0.3" stroke="#d946ef" stroke-width="0.5">
-              <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
-              <line x1="100" y1="0" x2="100" y2="180"/><line x1="200" y1="0" x2="200" y2="180"/><line x1="300" y1="0" x2="300" y2="180"/>
+            <!-- Фон -->
+            <rect width="400" height="220" fill="url(#nsBg)"/>
+            
+            <!-- Сетка пола -->
+            <g opacity="0.2" stroke="#d946ef" stroke-width="0.5">
+              <line x1="0" y1="150" x2="400" y2="150"/>
+              <line x1="0" y1="170" x2="400" y2="170"/>
+              <line x1="0" y1="190" x2="400" y2="190"/>
+              <line x1="50" y1="130" x2="50" y2="220"/>
+              <line x1="100" y1="130" x2="100" y2="220"/>
+              <line x1="150" y1="130" x2="150" y2="220"/>
+              <line x1="200" y1="130" x2="200" y2="220"/>
+              <line x1="250" y1="130" x2="250" y2="220"/>
+              <line x1="300" y1="130" x2="300" y2="220"/>
+              <line x1="350" y1="130" x2="350" y2="220"/>
             </g>
+            
+            <!-- Персонаж (неоновый воин) -->
             <g filter="url(#nsGlow)">
-              <circle cx="200" cy="90" r="12" fill="#d946ef"/>
-              <rect x="195" y="102" width="10" height="25" fill="#d946ef" rx="2"/>
-              <rect x="180" y="105" width="15" height="6" fill="#9b4dff" rx="1"/>
-              <rect x="205" y="105" width="15" height="6" fill="#9b4dff" rx="1"/>
+              <circle cx="200" cy="110" r="10" fill="#d946ef"/>
+              <rect x="195" y="120" width="10" height="20" fill="#d946ef" rx="2"/>
+              <rect x="185" y="125" width="10" height="5" fill="#9b4dff" rx="1"/>
+              <rect x="205" y="125" width="10" height="5" fill="#9b4dff" rx="1"/>
+              <rect x="190" y="115" width="20" height="3" fill="#6ff0ff" rx="1"/>
             </g>
-            <g opacity="0.7">
-              <circle cx="100" cy="80" r="6" fill="#ff4444" filter="url(#nsGlow)"/>
-              <circle cx="120" cy="100" r="5" fill="#ff4444"/>
-              <circle cx="90" cy="110" r="7" fill="#ff4444" filter="url(#nsGlow)"/>
-              <circle cx="300" cy="85" r="6" fill="#ff4444"/>
-              <circle cx="310" cy="105" r="5" fill="#ff4444" filter="url(#nsGlow)"/>
-              <circle cx="290" cy="95" r="7" fill="#ff4444"/>
+            
+            <!-- Враги (роение) -->
+            <g opacity="0.8">
+              <circle cx="80" cy="100" r="8" fill="#ff4444" filter="url(#nsGlow)"/>
+              <circle cx="100" cy="120" r="6" fill="#ff4444"/>
+              <circle cx="70" cy="130" r="9" fill="#ff4444" filter="url(#nsGlow)"/>
+              <circle cx="320" cy="105" r="7" fill="#ff4444"/>
+              <circle cx="340" cy="125" r="8" fill="#ff4444" filter="url(#nsGlow)"/>
+              <circle cx="310" cy="115" r="6" fill="#ff4444"/>
+              <circle cx="150" cy="90" r="7" fill="#ff4444" filter="url(#nsGlow)"/>
+              <circle cx="250" cy="95" r="8" fill="#ff4444"/>
             </g>
+            
+            <!-- Снаряды -->
             <g filter="url(#nsGlow)">
-              <circle cx="170" cy="90" r="3" fill="#6ff0ff"/>
-              <circle cx="230" cy="90" r="3" fill="#6ff0ff"/>
-              <circle cx="200" cy="70" r="3" fill="#6ff0ff"/>
+              <circle cx="170" cy="110" r="4" fill="#6ff0ff"/>
+              <circle cx="230" cy="110" r="4" fill="#6ff0ff"/>
+              <circle cx="200" cy="90" r="4" fill="#6ff0ff"/>
+              <circle cx="180" cy="130" r="3" fill="#6ff0ff"/>
+              <circle cx="220" cy="130" r="3" fill="#6ff0ff"/>
             </g>
-            <rect y="140" width="400" height="3" fill="#d946ef" opacity="0.4"/>
+            
+            <!-- Частицы опыта -->
+            <g opacity="0.6">
+              <circle cx="120" cy="140" r="2" fill="#4ade80"/>
+              <circle cx="280" cy="145" r="2" fill="#4ade80"/>
+              <circle cx="160" cy="150" r="1.5" fill="#4ade80"/>
+              <circle cx="240" cy="148" r="2" fill="#4ade80"/>
+            </g>
+            
+            <!-- CRT сканлайны -->
+            <g opacity="0.1">
+              <rect y="0" width="400" height="2" fill="#fff"/>
+              <rect y="4" width="400" height="2" fill="#fff"/>
+              <rect y="8" width="400" height="2" fill="#fff"/>
+              <rect y="12" width="400" height="2" fill="#fff"/>
+            </g>
           </svg>
         </div>
         <div class="game-card-body">
           <h3>NEON SURVIVORS</h3>
-          <p>Киберпанк-рогалик в стиле «bullet heaven». 5 видов оружия, импланты, боссы и процедурная музыка. Доберитесь до 30-й волны!</p>
+          <p>Киберпанк-рогалик в стиле «bullet heaven». Выживайте против волн врагов, собирайте опыт и прокачивайте оружие.</p>
+          <div class="game-tags">
+            <span class="game-tag">Рогалик</span>
+            <span class="game-tag">Bullet Heaven</span>
+            <span class="game-tag">Киберпанк</span>
+          </div>
           <a href="https://xecl1psex.github.io/NEON-SURVIVORS/" target="_blank" rel="noopener" class="btn btn-project btn-play">▶ Запустить игру</a>
         </div>
       </div>
@@ -89,30 +278,86 @@
       <!-- NEON TETRIS -->
       <div class="game-card fade-in">
         <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="ntBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1628"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
-              <filter id="ntGlow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="ntBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a1628"/>
+                <stop offset="1" stop-color="#0a0a14"/>
+              </linearGradient>
+              <filter id="ntGlow">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
             </defs>
-            <rect width="400" height="180" fill="url(#ntBg)"/>
-            <g opacity="0.2" stroke="#4f7cff" stroke-width="0.5">
-              <line x1="160" y1="20" x2="160" y2="160"/><line x1="180" y1="20" x2="180" y2="160"/><line x1="200" y1="20" x2="200" y2="160"/><line x1="220" y1="20" x2="220" y2="160"/><line x1="240" y1="20" x2="240" y2="160"/>
-              <line x1="160" y1="40" x2="240" y2="40"/><line x1="160" y1="60" x2="240" y2="60"/><line x1="160" y1="80" x2="240" y2="80"/><line x1="160" y1="100" x2="240" y2="100"/><line x1="160" y1="120" x2="240" y2="120"/><line x1="160" y1="140" x2="240" y2="140"/>
+            <!-- Фон -->
+            <rect width="400" height="220" fill="url(#ntBg)"/>
+            
+            <!-- Игровое поле -->
+            <rect x="140" y="20" width="120" height="180" fill="rgba(0,0,0,0.5)" stroke="#4f7cff" stroke-width="2" rx="4"/>
+            
+            <!-- Сетка поля -->
+            <g opacity="0.3" stroke="#4f7cff" stroke-width="0.5">
+              <line x1="160" y1="20" x2="160" y2="200"/>
+              <line x1="180" y1="20" x2="180" y2="200"/>
+              <line x1="200" y1="20" x2="200" y2="200"/>
+              <line x1="220" y1="20" x2="220" y2="200"/>
+              <line x1="240" y1="20" x2="240" y2="200"/>
+              <line x1="140" y1="40" x2="260" y2="40"/>
+              <line x1="140" y1="60" x2="260" y2="60"/>
+              <line x1="140" y1="80" x2="260" y2="80"/>
+              <line x1="140" y1="100" x2="260" y2="100"/>
+              <line x1="140" y1="120" x2="260" y2="120"/>
+              <line x1="140" y1="140" x2="260" y2="140"/>
+              <line x1="140" y1="160" x2="260" y2="160"/>
+              <line x1="140" y1="180" x2="260" y2="180"/>
             </g>
+            
+            <!-- Уложенные блоки -->
             <g filter="url(#ntGlow)">
-              <rect x="180" y="30" width="20" height="20" fill="#9b4dff" rx="2"/><rect x="200" y="30" width="20" height="20" fill="#9b4dff" rx="2"/><rect x="220" y="30" width="20" height="20" fill="#9b4dff" rx="2"/><rect x="200" y="50" width="20" height="20" fill="#9b4dff" rx="2"/>
+              <rect x="140" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              <rect x="160" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              <rect x="180" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              <rect x="200" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              <rect x="220" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              <rect x="240" y="180" width="20" height="20" fill="#4f7cff" rx="2"/>
+              
+              <rect x="160" y="160" width="20" height="20" fill="#d946ef" rx="2"/>
+              <rect x="180" y="160" width="20" height="20" fill="#d946ef" rx="2"/>
+              <rect x="200" y="160" width="20" height="20" fill="#d946ef" rx="2"/>
+              <rect x="220" y="160" width="20" height="20" fill="#d946ef" rx="2"/>
             </g>
+            
+            <!-- Падающий блок (T-форма) -->
             <g filter="url(#ntGlow)">
-              <rect x="160" y="140" width="20" height="20" fill="#4f7cff" rx="2"/><rect x="180" y="140" width="20" height="20" fill="#4f7cff" rx="2"/><rect x="200" y="140" width="20" height="20" fill="#4f7cff" rx="2"/><rect x="220" y="140" width="20" height="20" fill="#4f7cff" rx="2"/>
-              <rect x="180" y="120" width="20" height="20" fill="#d946ef" rx="2"/><rect x="200" y="120" width="20" height="20" fill="#d946ef" rx="2"/>
+              <rect x="180" y="40" width="20" height="20" fill="#9b4dff" rx="2"/>
+              <rect x="200" y="40" width="20" height="20" fill="#9b4dff" rx="2"/>
+              <rect x="220" y="40" width="20" height="20" fill="#9b4dff" rx="2"/>
+              <rect x="200" y="60" width="20" height="20" fill="#9b4dff" rx="2"/>
             </g>
-            <line x1="200" y1="70" x2="200" y2="120" stroke="#6ff0ff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
-            <circle cx="200" cy="120" r="4" fill="#6ff0ff" filter="url(#ntGlow)"/>
+            
+            <!-- ИИ-предсказание (пунктир) -->
+            <line x1="200" y1="80" x2="200" y2="160" stroke="#6ff0ff" stroke-width="2" stroke-dasharray="5 3" opacity="0.7"/>
+            <circle cx="200" cy="160" r="5" fill="#6ff0ff" filter="url(#ntGlow)"/>
+            
+            <!-- Счёт -->
+            <text x="30" y="50" font-family="monospace" font-size="14" fill="#4f7cff">SCORE</text>
+            <text x="30" y="70" font-family="monospace" font-size="18" fill="#fff" font-weight="bold">12450</text>
+            
+            <text x="30" y="110" font-family="monospace" font-size="14" fill="#4f7cff">LEVEL</text>
+            <text x="30" y="130" font-family="monospace" font-size="18" fill="#fff" font-weight="bold">8</text>
+            
+            <text x="30" y="170" font-family="monospace" font-size="14" fill="#4f7cff">LINES</text>
+            <text x="30" y="190" font-family="monospace" font-size="18" fill="#fff" font-weight="bold">47</text>
           </svg>
         </div>
         <div class="game-card-body">
           <h3>NEON TETRIS</h3>
-          <p>Классическая головоломка в неоновом стиле с ИИ-противником, который оценивает позицию на несколько ходов вперёд.</p>
+          <p>Классический тетрис в неоновом стиле с ИИ-противником. Собирайте линии и соревнуйтесь с искусственным интеллектом.</p>
+          <div class="game-tags">
+            <span class="game-tag">Головоломка</span>
+            <span class="game-tag">ИИ</span>
+            <span class="game-tag">Неон</span>
+          </div>
           <a href="https://xecl1psex.github.io/neon-tetris/" target="_blank" rel="noopener" class="btn btn-project btn-play">▶ Запустить игру</a>
         </div>
       </div>
@@ -120,44 +365,82 @@
       <!-- CASEBATTLE -->
       <div class="game-card fade-in">
         <div class="game-card-preview">
-          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="cbBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1408"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
-              <linearGradient id="cbCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-              <filter id="cbGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="cbRare"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="cbBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1a1408"/>
+                <stop offset="1" stop-color="#0a0a14"/>
+              </linearGradient>
+              <linearGradient id="cbCase" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbbf24"/>
+                <stop offset="1" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="cbRare" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d946ef"/>
+                <stop offset="1" stop-color="#9b4dff"/>
+              </linearGradient>
+              <filter id="cbGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="cbRareGlow">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
             </defs>
-            <rect width="400" height="180" fill="url(#cbBg)"/>
+            <!-- Фон -->
+            <rect width="400" height="220" fill="url(#cbBg)"/>
+            
+            <!-- Лучи света от кейса -->
             <g opacity="0.3">
-              <line x1="200" y1="90" x2="50" y2="20" stroke="#fbbf24" stroke-width="1"/>
-              <line x1="200" y1="90" x2="350" y2="20" stroke="#fbbf24" stroke-width="1"/>
-              <line x1="200" y1="90" x2="30" y2="90" stroke="#fbbf24" stroke-width="1"/>
-              <line x1="200" y1="90" x2="370" y2="90" stroke="#fbbf24" stroke-width="1"/>
+              <line x1="200" y1="110" x2="50" y2="30" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="200" y1="110" x2="350" y2="30" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="200" y1="110" x2="30" y2="110" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="200" y1="110" x2="370" y2="110" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="200" y1="110" x2="80" y2="180" stroke="#fbbf24" stroke-width="1"/>
+              <line x1="200" y1="110" x2="320" y2="180" stroke="#fbbf24" stroke-width="1"/>
             </g>
+            
+            <!-- Кейс -->
             <g filter="url(#cbGlow)">
-              <rect x="150" y="60" width="100" height="70" rx="6" fill="url(#cbCase)"/>
-              <rect x="150" y="60" width="100" height="20" rx="6" fill="#f59e0b"/>
-              <line x1="150" y1="80" x2="250" y2="80" stroke="#92400e" stroke-width="2"/>
-              <rect x="190" y="85" width="20" height="15" rx="2" fill="#78350f"/>
-              <circle cx="200" cy="92" r="3" fill="#fbbf24"/>
+              <rect x="150" y="80" width="100" height="80" rx="8" fill="url(#cbCase)"/>
+              <rect x="150" y="80" width="100" height="25" rx="8" fill="#f59e0b"/>
+              <line x1="150" y1="105" x2="250" y2="105" stroke="#92400e" stroke-width="2"/>
+              <rect x="190" y="110" width="20" height="18" rx="3" fill="#78350f"/>
+              <circle cx="200" cy="119" r="4" fill="#fbbf24"/>
             </g>
-            <g filter="url(#cbRare)" transform="translate(200, 50) rotate(-15)">
-              <rect x="-5" y="-20" width="10" height="35" fill="#d946ef" rx="2"/>
-              <rect x="-8" y="15" width="16" height="8" fill="#9b4dff" rx="1"/>
+            
+            <!-- Редкий предмет (нож) вылетает из кейса -->
+            <g filter="url(#cbRareGlow)" transform="translate(200, 60) rotate(-20)">
+              <rect x="-6" y="-25" width="12" height="40" fill="url(#cbRare)" rx="3"/>
+              <rect x="-10" y="15" width="20" height="10" fill="#9b4dff" rx="2"/>
+              <circle cx="0" cy="-10" r="3" fill="#fff"/>
             </g>
+            
+            <!-- Частицы/блеск -->
             <g filter="url(#cbGlow)">
-              <circle cx="120" cy="70" r="3" fill="#fbbf24"/>
-              <circle cx="280" cy="80" r="2" fill="#fbbf24"/>
-              <circle cx="140" cy="140" r="2.5" fill="#f59e0b"/>
-              <circle cx="260" cy="130" r="3" fill="#fbbf24"/>
-              <circle cx="200" cy="30" r="2" fill="#fff"/>
+              <circle cx="120" cy="90" r="4" fill="#fbbf24"/>
+              <circle cx="280" cy="100" r="3" fill="#fbbf24"/>
+              <circle cx="140" cy="170" r="3.5" fill="#f59e0b"/>
+              <circle cx="260" cy="160" r="4" fill="#fbbf24"/>
+              <circle cx="200" cy="40" r="3" fill="#fff"/>
+              <circle cx="100" cy="130" r="2.5" fill="#fbbf24"/>
+              <circle cx="300" cy="140" r="3" fill="#f59e0b"/>
             </g>
-            <rect x="100" y="155" width="200" height="3" fill="url(#cbCase)" opacity="0.6"/>
+            
+            <!-- Редкость: радужная полоса -->
+            <rect x="120" y="190" width="160" height="4" fill="url(#cbRare)" opacity="0.8" rx="2"/>
+            <rect x="140" y="196" width="120" height="3" fill="#fbbf24" opacity="0.6" rx="1.5"/>
           </svg>
         </div>
         <div class="game-card-body">
           <h3>CaseBattle</h3>
-          <p>Полноценная веб-игра: открытие кейсов, апгрейд скинов, контракты и рейтинг. Собственный бэкенд на Flask и 26 уникальных кейсов.</p>
+          <p>Открывайте кейсы, получайте редкие скины, участвуйте в битвах кейсов и поднимайтесь в рейтинге.</p>
+          <div class="game-tags">
+            <span class="game-tag">Кейсы</span>
+            <span class="game-tag">Full-stack</span>
+            <span class="game-tag">Рейтинг</span>
+          </div>
           <div class="wake-up-hint">⏱ Первый запуск: ~60 сек (сервер просыпается)</div>
           <a href="https://case-battle.onrender.com" target="_blank" rel="noopener" class="btn btn-project btn-play">▶ Запустить игру</a>
         </div>
